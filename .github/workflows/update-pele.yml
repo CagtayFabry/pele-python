@@ -38,7 +38,7 @@ jobs:
         run: pixi run --locked pele-bump --version "$PELE_VERSION"
       - name: Open or update the version-specific pull request
         if: steps.pele.outputs.update_available == 'true'
-        uses: peter-evans/create-pull-request@v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: ${{ secrets.PELE_UPDATE_TOKEN || github.token }}
           branch: updates/pele-${{ steps.pele.outputs.latest }}
